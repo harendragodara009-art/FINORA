@@ -1,0 +1,130 @@
+{
+  "projectId": "harendra-finance-app-c3afc",
+  "databaseId": "ai-studio-android-aureva-f295190a-557b-4fff-b8b4-73edce0cb980",
+  "appName": "FINORA",
+  "entities": {
+    "UserProfile": {
+      "path": "/users/{userId}",
+      "required": ["uid", "displayName", "preferredLanguage", "preferredCurrency", "themePreference", "accountStatus", "createdAt", "updatedAt"],
+      "optional": ["email", "photoUrl", "onboardingCompleted", "countryRegion", "ageRange", "preferredCategories"]
+    },
+    "FinancialProfileOnboarding": {
+      "path": "/users/{userId}/onboarding/{docId}",
+      "required": ["userId", "updatedAt"]
+    },
+    "NotificationItem": {
+      "path": "/users/{userId}/notifications/{notificationId}",
+      "required": ["userId", "categoryId", "title", "message", "readState", "createdAt", "updatedAt"],
+      "privilegedServerCategories": ["notif_security", "notif_sync_status"]
+    },
+    "NotificationSettings": {
+      "path": "/users/{userId}/notificationSettings/default",
+      "required": ["userId", "categoryEnabled", "quietHoursEnabled", "quietHoursStart", "quietHoursEnd", "timeZone", "hideSensitiveAmountsOnLockScreen", "promotionalOptIn", "updatedAt"]
+    },
+    "DeviceSession": {
+      "path": "/users/{userId}/devices/{deviceId}",
+      "clientWrite": false
+    },
+    "DeviceRegistryState": {
+      "path": "/users/{userId}/deviceRegistryState/meta",
+      "clientWrite": false
+    },
+    "FcmToken": {
+      "path": "/users/{userId}/fcmTokens/{tokenHash}",
+      "clientWrite": false
+    },
+    "DeletionRequest": {
+      "path": "/users/{userId}/deletionRequests/{requestId}",
+      "clientWrite": false
+    },
+    "DeletionAuditLog": {
+      "path": "/deletionAuditLogs/{auditId}",
+      "clientRead": false,
+      "clientWrite": false
+    },
+    "SystemIdempotency": {
+      "path": "/systemIdempotency/{keyHash}",
+      "clientRead": false,
+      "clientWrite": false
+    },
+    "RateLimit": {
+      "path": "/rateLimits/{scopeHash}",
+      "clientRead": false,
+      "clientWrite": false
+    },
+    "Workspace": {
+      "path": "/workspaces/{workspaceId}",
+      "required": ["name", "type", "ownerId", "memberUids", "currency", "revision", "createdAt", "updatedAt"],
+      "optional": ["businessType", "countryCode", "timeZoneId", "dateFormatPattern", "businessAddress", "taxRegistrationNumber", "taxSystemLabel", "defaultTaxPercent"]
+    },
+    "WorkspaceMembership": {
+      "path": "/memberships/{workspaceId}_{userId}",
+      "required": ["workspaceId", "userId", "role", "status", "createdAt", "updatedAt"],
+      "optional": ["memberDisplayName", "memberEmailMasked", "joinedEpochMs", "invitedByUid"]
+    },
+    "WorkspaceContact": {
+      "path": "/workspaces/{workspaceId}/contacts/{contactId}",
+      "required": ["workspaceId", "createdByUid", "memberUids", "fullName", "phoneNumber", "importSource", "idempotencyKey", "revision", "createdAt", "updatedAt"],
+      "optional": ["notes", "relationshipType"]
+    },
+    "Account": {
+      "path": "/workspaces/{workspaceId}/accounts/{accountId}",
+      "required": ["workspaceId", "createdByUid", "memberUids", "name", "accountType", "currency", "balanceMinor", "openingBalanceMinor", "revision", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "path": "/workspaces/{workspaceId}/transactions/{txId}",
+      "required": ["workspaceId", "createdByUid", "memberUids", "kind", "title", "category", "accountId", "amountMinor", "currency", "fxRateToInrMicros", "reportingInrMinor", "dateEpochMs", "idempotencyKey", "revision", "createdAt", "updatedAt"],
+      "optional": ["toAccountId", "notes", "recurring", "linkedOriginalTxId", "recurringPaymentId", "recurringOccurrenceKey", "paymentStatus", "paymentMethod", "partyContactId", "partyName", "taxPercent", "taxMinor", "taxInclusive", "fxSourceLabel", "fxCapturedAtEpochMs"]
+    },
+    "Budget": {
+      "path": "/workspaces/{workspaceId}/budgets/{budgetId}",
+      "required": ["workspaceId", "createdByUid", "memberUids", "category", "limitMinor", "currency", "period", "revision", "createdAt", "updatedAt"],
+      "optional": ["name", "status", "startDateEpochMs", "endDateEpochMs", "notes"]
+    },
+    "SavingsGoal": {
+      "path": "/workspaces/{workspaceId}/savingsGoals/{goalId}",
+      "required": ["workspaceId", "createdByUid", "memberUids", "name", "targetMinor", "savedMinor", "currency", "revision", "createdAt", "updatedAt"],
+      "optional": ["targetDateLabel", "targetDateEpochMs", "description", "category", "status", "createdEpochMs", "idempotencyKey"]
+    },
+    "SavingsContribution": {
+      "path": "/workspaces/{workspaceId}/savingsContributions/{contribId}",
+      "required": ["workspaceId", "createdByUid", "memberUids", "goalId", "amountMinor", "currency", "fundingMode", "dateEpochMs", "idempotencyKey", "revision", "createdAt", "updatedAt"],
+      "optional": ["sourceAccountId", "note", "isInitialContribution"]
+    },
+    "FinancialReminder": {
+      "path": "/workspaces/{workspaceId}/financialReminders/{reminderId}",
+      "required": ["workspaceId", "createdByUid", "memberUids", "title", "dueEpochMs", "leadMinutes", "enabled", "completed", "idempotencyKey", "revision", "createdAt", "updatedAt"],
+      "optional": ["notes", "linkedEntityType", "linkedEntityId"]
+    },
+    "DebtOrBill": {
+      "path": "/workspaces/{workspaceId}/debts/{debtId}",
+      "required": ["workspaceId", "createdByUid", "memberUids", "title", "recordType", "totalMinor", "remainingMinor", "currency", "status", "revision", "createdAt", "updatedAt"],
+      "optional": ["dueDateLabel", "dueEpochMs", "contactId", "partyName", "notes", "lastSettlementIdempotencyKey"]
+    },
+    "KhataEntry": {
+      "path": "/workspaces/{workspaceId}/khataEntries/{entryId}",
+      "required": ["workspaceId", "createdByUid", "memberUids", "contactId", "direction", "amountMinor", "currency", "dateEpochMs", "idempotencyKey", "revision", "createdAt", "updatedAt"]
+    },
+    "Invoice": {
+      "path": "/workspaces/{workspaceId}/invoices/{invoiceId}",
+      "required": ["workspaceId", "createdByUid", "memberUids", "invoiceNumber", "customerName", "subtotalMinor", "gstPercent", "gstMinor", "totalMinor", "currency", "status", "idempotencyKey", "revision", "createdAt", "updatedAt"]
+    },
+    "FamilySplit": {
+      "path": "/workspaces/{workspaceId}/familySplits/{splitId}",
+      "required": ["workspaceId", "createdByUid", "memberUids", "title", "totalMinor", "currency", "paidByName", "splitMode", "participantsSummary", "dateEpochMs", "revision", "createdAt", "updatedAt"]
+    },
+    "InventoryItem": {
+      "path": "/workspaces/{workspaceId}/inventoryItems/{itemId}",
+      "required": ["workspaceId", "createdByUid", "memberUids", "name", "quantity", "unitPriceMinor", "currency", "revision", "createdAt", "updatedAt"]
+    },
+    "RecurringPayment": {
+      "path": "/workspaces/{workspaceId}/recurringPayments/{paymentId}",
+      "required": ["workspaceId", "createdByUid", "memberUids", "name", "amountMinor", "currency", "category", "frequency", "nextDueEpochMs", "reminderEnabled", "active", "idempotencyKey", "revision", "createdAt", "updatedAt"],
+      "optional": ["notes", "lastPaidOccurrenceKey", "lastPaidEpochMs"]
+    },
+    "AuditLog": {
+      "path": "/workspaces/{workspaceId}/auditLogs/{logId}",
+      "clientWrite": false
+    }
+  }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" width="320" height="80" role="img" aria-label="Aureva Light Background Logo">
+  <title>Aureva Light-Background Variant</title>
+  <rect x="0" y="0" width="320" height="80" rx="12" fill="#F7F5EF" />
+  <g transform="translate(12, 8)">
+    <rect x="0" y="0" width="64" height="64" rx="16" fill="#101D35" />
+    <path d="M16 47 L28 18 L34 18 L24 41 L35 41 L35 47 Z" fill="#087F68" />
+    <path d="M35 18 L48 47 L41 47 L33 28 L29 36 L23 36 L31 18 Z" fill="#C8A96B" />
+    <polygon points="32,12 36,16 32,20 28,16" fill="#C8A96B" />
+  </g>
+  <text x="92" y="45" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-size="30" font-weight="700" letter-spacing="3.5" fill="#101D35">FINORA</text>
+  <text x="93" y="62" font-family="'Inter', sans-serif" font-size="10.5" font-weight="500" letter-spacing="2.2" fill="#087F68">YOUR MONEY. YOUR CONTROL.</text>
+</svg>

@@ -1,0 +1,95 @@
+rules_version = '2';
+
+// FINORA Firebase Storage Security Rules (Phase 13 Hardened Signed-URL Architecture)
+// Project: harendra-finance-app-c3afc
+// Named Firestore Database: ai-studio-android-aureva-f295190a-557b-4fff-b8b4-73edce0cb980
+//
+// ARCHITECTURAL RESOLUTION (Phase 12 Blocker #1):
+// Firebase Storage cross-service Firestore rules (firestore.exists/get) ONLY support the
+// "(default)" Firestore database, NOT named Firestore databases like FINORA's provisioned DB.
+// Therefore:
+//   1. All direct client access to /workspaces/{workspaceId}/** is STRICTLY DENIED here.
+//   2. Workspace receipts, documents, invoices, and business docs are accessed EXCLUSIVELY
+//      through short-lived V4 Signed URLs issued by Cloud Functions v2 (functions/src/signedStorage.ts)
+//      using Firebase Admin SDK after authoritative RBAC validation against the named Firestore DB.
+//   3. User-private profile/avatar paths enforce strict owner-only auth + MIME + 2 MB cap.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Global deny-by-default safety net (zero public access)
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helper Functions ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string &&
+             id.size() >= 1 &&
+             id.size() <= 128 &&
+             id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Strict filename check: no hidden files, no path segments, no executable/script extensions
+    function isSafeFileName(fileName) {
+      return fileName is string &&
+             fileName.size() >= 3 &&
+             fileName.size() <= 120 &&
+             fileName.matches('^[a-zA-Z0-9][a-zA-Z0-9._\\-]{1,118}[a-zA-Z0-9]$') &&
+             !fileName.matches('.*\\.\\..*') &&
+             !fileName.matches('(?i).*\\.(exe|apk|sh|bat|cmd|ps1|js|mjs|cjs|html|htm|svg|php|jar|dex|so|dll|msi|vbs|scr|com)$');
+    }
+
+    function isAllowedImageMime() {
+      return request.resource != null &&
+             request.resource.contentType is string &&
+             request.resource.contentType.matches('^image/(jpeg|png|webp)$');
+    }
+
+    function isUnderSize(maxBytes) {
+      return request.resource != null &&
+             request.resource.size > 0 &&
+             request.resource.size <= maxBytes;
+    }
+
+    // =========================================================================
+    // 1. User Profile Images (owner-only, max 2 MB, JPEG/PNG/WEBP only)
+    //    Does not require cross-service Firestore lookup; also supported via Signed URLs.
+    // =========================================================================
+    match /users/{userId}/profile/{fileName} {
+      allow read: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow create, update: if isSignedIn() &&
+                               isValidId(userId) &&
+                               request.auth.uid == userId &&
+                               isSafeFileName(fileName) &&
+                               isAllowedImageMime() &&
+                               isUnderSize(2 * 1024 * 1024);
+      allow delete: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+    }
+
+    // Backwards-compatible alias for legacy avatar path
+    match /users/{userId}/avatar/{fileName} {
+      allow read: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow create, update: if isSignedIn() &&
+                               isValidId(userId) &&
+                               request.auth.uid == userId &&
+                               isSafeFileName(fileName) &&
+                               isAllowedImageMime() &&
+                               isUnderSize(2 * 1024 * 1024);
+      allow delete: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+    }
+
+    // =========================================================================
+    // 2. Workspace Files — DIRECT CLIENT ACCESS STRICTLY DENIED
+    //    Receipts, Documents, Invoice Attachments, and Business Documents are
+    //    exclusively served via Cloud Functions v2 short-lived V4 Signed URLs
+    //    after verifying active RBAC membership in FINORA's named Firestore DB.
+    // =========================================================================
+    match /workspaces/{workspaceId}/{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

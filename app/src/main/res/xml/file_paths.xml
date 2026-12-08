@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  FINORA FileProvider Paths:
+  Strictly exposes ONLY the temporary `exports/` subdirectory inside app cache
+  for user-initiated CSV, JSON, and PDF report sharing.
+  Never exposes internal databases, Keystore vaults, DataStore files, or app root.
+-->
+<paths>
+    <cache-path
+        name="finora_exports"
+        path="exports/" />
+</paths>

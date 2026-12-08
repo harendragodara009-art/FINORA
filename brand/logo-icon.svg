@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Aureva App Icon">
+  <title>Aureva Compact App Icon</title>
+  <rect x="0" y="0" width="128" height="128" rx="30" fill="#101D35" />
+  <rect x="6" y="6" width="116" height="116" rx="25" fill="none" stroke="#C8A96B" stroke-opacity="0.24" stroke-width="1.5" />
+  <!-- Emerald Ascending Ledger Structure -->
+  <path d="M32 94 L56 36 L68 36 L48 82 L70 82 L70 94 Z" fill="#087F68" />
+  <!-- Champagne Gold Vault Prism -->
+  <path d="M70 36 L96 94 L82 94 L66 56 L58 72 L46 72 L62 36 Z" fill="#C8A96B" />
+  <!-- Top Diamond Keystone -->
+  <polygon points="64,22 72,30 64,38 56,30" fill="#C8A96B" />
+</svg>

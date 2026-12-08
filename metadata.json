@@ -1,0 +1,6 @@
+{
+  "name": "FINORA",
+  "description": "FINORA — Your Money. Your Control. Luxury fintech platform with Firebase Authentication, multi-workspace Firestore foundation, and zero-trust security rules.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

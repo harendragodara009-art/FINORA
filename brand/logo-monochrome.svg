@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" width="320" height="80" role="img" aria-label="Aureva Monochrome Logo">
+  <title>Aureva Monochrome Logo</title>
+  <g transform="translate(8, 8)">
+    <rect x="1.5" y="1.5" width="61" height="61" rx="15" fill="none" stroke="currentColor" stroke-width="3" />
+    <path d="M16 47 L28 18 L34 18 L24 41 L35 41 L35 47 Z" fill="currentColor" />
+    <path d="M35 18 L48 47 L41 47 L33 28 L29 36 L23 36 L31 18 Z" fill="currentColor" fill-opacity="0.72" />
+    <polygon points="32,12 36,16 32,20 28,16" fill="currentColor" />
+  </g>
+  <text x="88" y="45" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-size="30" font-weight="700" letter-spacing="3.5" fill="currentColor">FINORA</text>
+  <text x="89" y="62" font-family="'Inter', sans-serif" font-size="10.5" font-weight="500" letter-spacing="2.2" fill="currentColor" fill-opacity="0.72">YOUR MONEY. YOUR CONTROL.</text>
+</svg>
