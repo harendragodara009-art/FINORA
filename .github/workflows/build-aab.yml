@@ -1,60 +1,32 @@
-name: Build Signed Release AAB
+name: Build Release AAB
 
 on:
   workflow_dispatch:
 
 jobs:
-  build-aab:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Verify required signing secrets
-        env:
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-          STORE_PASSWORD: ${{ harendragodara009 }}
-          KEY_PASSWORD: ${{ harendragodara009 }}
-        run: |
-          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$STORE_PASSWORD" ] || [ -z "$KEY_PASSWORD" ]; then
-            echo "ERROR: Missing secrets. Add KEYSTORE_BASE64, STORE_PASSWORD, and KEY_PASSWORD under Settings -> Secrets and variables -> Actions."
-            exit 1
-          fi
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
         with:
-          java-version: '17'
-          distribution: 'temurin'
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-
-      - name: Decode release keystore
+          java-version: "17"
+          distribution: temurin
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Decode keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-        run: |
-          echo "$KEYSTORE_BASE64" | tr -d '\n\r ' | base64 -d > "${{ github.workspace }}/my-upload-key.jks"
-
-      - name: Build signed Android App Bundle (.aab)
+        run: echo "$KEYSTORE_BASE64" | tr -d '\n\r ' | base64 -d > my-upload-key.jks
+      - name: Build signed AAB
         env:
           KEYSTORE_PATH: ${{ github.workspace }}/my-upload-key.jks
-          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: |
-          chmod +x gradlew
-          ./gradlew :app:bundleRelease --no-daemon --stacktrace
-
-      - name: Clean up decoded keystore
+          STORE_PASSWORD: ${{ harendra godara 009 }}
+          KEY_PASSWORD: ${{ harendra godara 009 }}
+        run: "chmod +x gradlew && ./gradlew :app:bundleRelease --no-daemon"
+      - name: Cleanup keystore
         if: always()
-        run: rm -f "${{ github.workspace }}/my-upload-key.jks"
-
-      - name: Upload signed AAB artifact
-        uses: actions/upload-artifact@v4
+        run: rm -f my-upload-key.jks
+      - uses: actions/upload-artifact@v4
         with:
           name: finora-release-aab
           path: app/build/outputs/bundle/release/app-release.aab
-          if-no-files-found: error
-          retention-days: 30
